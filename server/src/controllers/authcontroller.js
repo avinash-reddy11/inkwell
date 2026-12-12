@@ -13,6 +13,9 @@ exports.signup = async (req, res) => {
   if (password.length < 8) {
     return res.status(400).json({ error: 'Password must be at least 8 characters' });
   }
+  if (username.length < 3 || username.length > 30) {
+    return res.status(400).json({ error: 'Username must be 3 to 30 characters' });
+  }
   try {
     const hash = await bcrypt.hash(password, 10);
     const { rows } = await pool.query(
