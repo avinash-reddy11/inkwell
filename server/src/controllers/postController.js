@@ -79,12 +79,13 @@ exports.getPosts = async (req, res) => {
 exports.getPostBySlug = async (req, res) => {
   try {
     const { rows } = await pool.query(
-      `SELECT p.id, p.title, p.slug, p.content, p.created_at, p.updated_at,
+      `SELECT p.id, p.author_id, p.title, p.slug, p.content, p.created_at, p.updated_at,
               u.username AS author,
-              (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id)::int AS like_count
-       FROM posts p JOIN users u ON u.id = p.author_id
-       WHERE p.slug = $1 AND p.status = 'published'`,
-      [req.params.slug]
+              (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id)::int AS like_count,
+              EXISTS (SELECT 1 FROM likes l WHERE l.post_id = p.id AND l.user_id = $2) AS liked
+      FROM posts p JOIN users u ON u.id = p.author_id
+      WHERE p.slug = $1 AND p.status = 'published'`,
+      [req.params.slug, req.user ? req.user.id : null]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Post not found' });
     res.json({ post: rows[0] });

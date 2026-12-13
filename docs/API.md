@@ -111,13 +111,15 @@ Response `200`:
 
 ### GET /posts/:slug
 
+Send the `Authorization` header if you're logged in. It's optional, but without it `liked` is always `false`.
+
 Response `200`:
 ```json
 {
   "post": {
-    "id": 1, "title": "My First Post", "slug": "my-first-post-lq3x9a",
+    "id": 1, "author_id": 1, "title": "My First Post", "slug": "my-first-post-lq3x9a",
     "content": "Full content...", "created_at": "...", "updated_at": "...",
-    "author": "avinash", "like_count": 3
+    "author": "avinash", "like_count": 3, "liked": false
   }
 }
 ```
