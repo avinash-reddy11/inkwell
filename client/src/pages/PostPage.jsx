@@ -83,8 +83,11 @@ export default function PostPage() {
         >
           {post.liked ? 'Liked' : 'Like'} · {post.like_count}
         </button>
-        {canManage && (
-          <button className="btn btn-danger" onClick={deletePost}>Delete post</button>
+                {canManage && (
+          <>
+            <Link className="btn btn-ghost" to={`/posts/${post.slug}/edit`}>Edit</Link>
+            <button className="btn btn-danger" onClick={deletePost}>Delete post</button>
+          </>
         )}
       </div>
 

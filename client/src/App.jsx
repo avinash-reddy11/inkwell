@@ -1,10 +1,12 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
+import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-import Home from './pages/Home';
 import PostPage from './pages/PostPage';
+import PostEditor from './pages/PostEditor';
+
 
 export default function App() {
   return (
@@ -15,8 +17,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/new" element={<ProtectedRoute><h1>New post</h1></ProtectedRoute>} />
           <Route path="/posts/:slug" element={<PostPage />} />
+          <Route path="/new" element={<ProtectedRoute><PostEditor key="new" /></ProtectedRoute>} />
+          <Route path="/posts/:slug/edit" element={<ProtectedRoute><PostEditor key="edit" /></ProtectedRoute>} />
           <Route path="*" element={<h1>Page not found</h1>} />
         </Routes>
       </main>
