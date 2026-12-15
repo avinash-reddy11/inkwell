@@ -30,15 +30,21 @@ const getOwnedPost = async (req, res) => {
 };
 
 exports.createPost = async (req, res) => {
-  const { title, content, status } = req.body;
+  const title = (req.body.title || '').trim();
+  const content = (req.body.content || '').trim();
+  const { status } = req.body;
+
   if (!title || !content) {
     return res.status(400).json({ error: 'Title and content are required' });
+  }
+  if (title.length > 200) {
+    return res.status(400).json({ error: 'Title must be 200 characters or fewer' });
   }
   try {
     const { rows } = await pool.query(
       `INSERT INTO posts (author_id, title, slug, content, status)
        VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-      [req.user.id, title.trim(), makeSlug(title), content, VALID_STATUS.includes(status) ? status : 'published']
+      [req.user.id, title, makeSlug(title), content, VALID_STATUS.includes(status) ? status : 'published']
     );
     res.status(201).json({ post: rows[0] });
   } catch (err) {
@@ -100,6 +106,12 @@ exports.updatePost = async (req, res) => {
     const post = await getOwnedPost(req, res);
     if (!post) return;
     const { title, content, status } = req.body;
+    if (title !== undefined && (!title.trim() || title.trim().length > 200)) {
+      return res.status(400).json({ error: 'Title must be 1 to 200 characters' });
+    }
+    if (content !== undefined && !content.trim()) {
+      return res.status(400).json({ error: 'Content cannot be empty' });
+    }
     const { rows } = await pool.query(
       `UPDATE posts
        SET title = COALESCE($1, title),
@@ -107,7 +119,7 @@ exports.updatePost = async (req, res) => {
            status = COALESCE($3, status),
            updated_at = NOW()
        WHERE id = $4 RETURNING *`,
-      [title || null, content || null, VALID_STATUS.includes(status) ? status : null, post.id]
+            [title ? title.trim() : null, content ? content.trim() : null, VALID_STATUS.includes(status) ? status : null, post.id]
     );
     res.json({ post: rows[0] });
   } catch (err) {
