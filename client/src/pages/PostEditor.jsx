@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function PostEditor() {
   const { slug } = useParams(); // undefined on /new
   const isEdit = Boolean(slug);
   const { user, token } = useAuth();
   const navigate = useNavigate();
+  useDocumentTitle(isEdit ? 'Edit post' : 'Write a post');
 
   const [form, setForm] = useState({ title: '', content: '' });
   const [postId, setPostId] = useState(null);

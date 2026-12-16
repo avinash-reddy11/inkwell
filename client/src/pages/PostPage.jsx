@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { formatDate } from '../utils/formatDate';
 import Comments from '../components/Comments';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function PostPage() {
   const { slug } = useParams();
@@ -14,6 +15,7 @@ export default function PostPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [liking, setLiking] = useState(false);
+  useDocumentTitle(post?.title);
 
   useEffect(() => {
     let ignore = false;

@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import PostCard from '../components/PostCard';
 import Pagination from '../components/Pagination';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 const LIMIT = 10;
 
@@ -10,12 +11,13 @@ export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(parseInt(searchParams.get('page'), 10) || 1, 1);
   const search = searchParams.get('search') || '';
+  useDocumentTitle('Latest posts');
+
 
   const [input, setInput] = useState(search);
   const [data, setData] = useState({ posts: [], total: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
   // Keep the box in sync when the URL changes (back button, shared link)
   useEffect(() => setInput(search), [search]);
 
