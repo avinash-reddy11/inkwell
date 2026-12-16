@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function Login() {
   const { user, loading, login } = useAuth();
   const location = useLocation();
   const redirectTo = location.state?.from || '/';
+  useDocumentTitle('Log in');
 
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');

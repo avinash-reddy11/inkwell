@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function Signup() {
   const { user, loading, signup } = useAuth();
+  useDocumentTitle('Sign up');
 
   const [form, setForm] = useState({ username: '', email: '', password: '' });
   const [error, setError] = useState('');
